@@ -3,638 +3,762 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Žreb v6.1 — DSG premium tema</title>
-<link id="favicon" rel="icon" href="" />
+<title>DSG žreb</title>
+<meta name="claude:search" content="Aplikacija za žreb borilačkih takmičenja: unos takmičara po kategorijama sa klubom i nosiocima, kostur sa slobodnim prolazima i razdvajanjem istog kluba, raspored borbi po borilištima i tabela plasmana. Tamna tema u crvenoj i zlatnoj boji, kartice borbi u kolonama po kolima. Slično generatoru turnirskog kostura (bracket).">
+<link rel="icon" id="favicon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* ====== THEME (WCAG friendly) ====== */
-  :root {
-    --bg:#0b1020;           /* tamnija pozadina radi jačeg kontrasta */
-    --panel:#0e1426;
-    --muted:#a7b0c0;
-    --text:#eef2f8;
-    --ink:#0b1020;
-    --card:#0a1122;
-    --border:#1f2a44;
-    --elev:#0e152b;
-    --accent:#00e5ff;       /* poboljšan akcenat (cyan) */
-    --accent-600:#00b8d1;
-    --accent2:#39e58c;      /* sekundarna (mint) */
-    --danger:#ff6b6b;
-    --ring: rgba(0,229,255,.35);
-    --brand-ink:#000;
-    --wm-opacity:.055;
-    --radius:16px;
-    --shadow:0 6px 20px rgba(0,0,0,.35);
-  }
-  *{box-sizing:border-box}
-  html,body{height:100%}
-  body{
-    margin:0;
-    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial;
-    background:
-      radial-gradient(1000px 600px at 80% -10%, #0f1731 10%, transparent 60%),
-      linear-gradient(180deg, var(--bg), #090f1e 60%);
-    color:var(--text);
-    -webkit-font-smoothing:antialiased;
-    -moz-osx-font-smoothing:grayscale;
-  }
-  header{
-    position:sticky; top:0; z-index:5;
-    backdrop-filter:saturate(120%) blur(6px);
-    background:linear-gradient(180deg, rgba(12,18,38,.9), rgba(12,18,38,.75));
-    border-bottom:1px solid var(--border);
-    padding:14px clamp(16px,4vw,36px);
-    display:flex; gap:14px; align-items:center;
-  }
-  .brand-logo{
-    width:64px;height:64px;border-radius:50%;
-    background:#000;border:1px solid var(--border);
-    background-size:cover;background-position:center;
-    box-shadow:0 2px 10px rgba(0,0,0,.35);
-    flex:0 0 64px;
-  }
-  .brand-title{display:grid;line-height:1.1}
-  .brand-title h1{margin:0;font-size:clamp(18px,3vw,28px);letter-spacing:.3px}
-  .brand-title p{margin:2px 0 0 0;color:var(--muted);font-size:12.5px}
-  .wrap{display:grid;gap:16px;padding:18px clamp(16px,4vw,36px) 28px}
-  .panel{
-    background:linear-gradient(180deg, var(--panel), var(--elev));
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    padding:14px;
-    box-shadow:var(--shadow);
-  }
-  .panel h2{margin:0 0 12px 0;font-size:18px}
-  .grid-2{display:grid;gap:14px;grid-template-columns:1fr}
-  @media(min-width:1100px){.grid-2{grid-template-columns:1fr 1fr}}
-  .row{display:grid;gap:8px}
-  label.small{font-size:12px;color:var(--muted)}
-  textarea,input[type="text"],input[type="number"],input[type="color"]{
-    width:100%;background:var(--card);color:var(--text);
-    border:1px solid var(--border);border-radius:12px;padding:10px;resize:vertical;
-    outline:none; box-shadow:none;
-  }
-  input[type="text"]:focus, textarea:focus{
-    border-color:var(--accent-600);
-    box-shadow:0 0 0 4px var(--ring);
-  }
-  input[type="file"]{color:var(--muted)}
-  .btns{display:flex;flex-wrap:wrap;gap:10px}
-  button{
-    background:linear-gradient(180deg,var(--accent),var(--accent-600));
-    color:#002027;border:none;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;
-    box-shadow:0 4px 14px rgba(0,229,255,.25);
-  }
-  button.secondary{background:linear-gradient(180deg,var(--accent2),#31c97c); color:#001a0e; box-shadow:0 4px 14px rgba(57,229,140,.25)}
-  button.ghost{background:transparent;color:var(--text);border:1px solid var(--border);box-shadow:none}
-  button.danger{background:linear-gradient(180deg,var(--danger),#e45757);color:#2a0707;box-shadow:0 4px 14px rgba(255,107,107,.2)}
-  .small{color:var(--muted);font-size:12px}
-  .brackets{display:grid;gap:18px}
-  .bracket{
-    position:relative;overflow:hidden;
-    background:linear-gradient(180deg, #0b132a, #0b1426);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    padding:12px;
-  }
-  .bracket:before{
-    content:""; position:absolute; inset:0;
-    background-repeat:no-repeat; background-position:center; background-size:50%;
-    opacity:var(--wm-opacity,0.055); pointer-events:none; filter:grayscale(1) contrast(1.1);
-    background-image:var(--wm-url);
-  }
-  .bracket-header{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
-  .rounds{overflow-x:auto;padding-bottom:6px}
-  .round{display:inline-grid;gap:10px;padding:8px;min-width:280px;vertical-align:top}
-  .round h4{margin:0 0 6px 0;color:var(--muted);font-weight:600;font-size:14px}
-  .match{
-    background:linear-gradient(180deg,rgba(255,255,255,.015),rgba(255,255,255,.03));
-    border:1px solid var(--border);border-radius:14px;padding:8px;display:grid;gap:6px;
-    box-shadow:0 2px 10px rgba(0,0,0,.15);
-    position:relative;
-  }
-  .match:after{
-    content:""; position:absolute; right:8px; top:8px; width:22px; height:22px; opacity:.12;
-    background-size:cover; background-position:center; background-image:var(--wm-url);
-    filter:grayscale(1) contrast(1.2);
-  }
-  .pair{display:grid;gap:6px}
-  .fighter{display:flex;align-items:center;gap:8px;background:#0f182f;border:1px solid #1a2744;border-radius:10px;padding:7px 10px}
-  .fighter input{accent-color:var(--accent2)}
-  .fighter label{flex:1;font-size:14px}
-  .bye{opacity:.55}
-  .winner{background:rgba(57,229,140,.14);border-color:rgba(57,229,140,.45)}
-  .category-card{border:1px solid var(--border);border-radius:14px;padding:12px;background:linear-gradient(180deg,#0b1220,#0b1324)}
-  .category-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-  .section-title{margin:8px 0 4px 8px;color:var(--muted);font-size:13px}
-  .checkbox{display:inline-flex;gap:8px;align-items:center}
-  .list{display:grid;gap:14px}
+/* DSG / Ikkendo paleta: void, ink, paper, strike (glavna akcija), gold (medalje i prvaci) */
+:root{
+  color-scheme:dark;
+  --void:#0d0d0d; --ink:#1f1f1f; --ink2:#272727; --line:#333; --paper:#f5f4f1;
+  --p70:rgba(245,244,241,.72); --p50:rgba(245,244,241,.5); --p30:rgba(245,244,241,.3); --p10:rgba(245,244,241,.08);
+  --strike:#c8302a; --gold:#c9a84c; --ok:#4ade80; --warn:#f59e0b; --danger:#ef4444;
+  --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--void);color:var(--paper);font:15px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.1;font-weight:600}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
 
-  /* ====== PRINT BRANDING ====== */
-  @media print{
-    body{background:#fff;color:#000;-webkit-print-color-adjust:exact; print-color-adjust:exact}
-    header{position:static;background:#fff;color:#000;border-bottom:1px solid #bbb;box-shadow:none}
-    .brand-title p{color:#333}
-    .bracket, .panel{border-color:#bbb; box-shadow:none}
-    .panel .btns,#controlsTop,.category-actions,.branding{display:none!important}
-    .page-header{display:block}
-  }
-  .page-header{display:none; text-align:center; margin:0 0 10px 0; font-weight:700}
-  .page-footer{display:none}
-  @page{
-    size:auto;
-    margin:16mm 12mm;
-  }
-  @media print{
-    .page-footer{
-      display:block;
-      position:fixed; bottom:8mm; left:0; right:0;
-      text-align:center; font-size:11px; color:#444;
-    }
-  }
+header.top{display:flex;gap:16px;align-items:center;padding:18px clamp(14px,4vw,40px);border-bottom:1px solid var(--line);background:var(--void);flex-wrap:wrap}
+.logo{width:56px;height:56px;border-radius:50%;flex:none;background:var(--ink) center/cover no-repeat;border:1px solid var(--line);display:grid;place-items:center;font:700 15px var(--display);letter-spacing:.5px}
+.title{flex:1 1 260px}
+.title h1{font-size:clamp(22px,3.4vw,34px)}
+.title p{margin:4px 0 0;color:var(--p70);font-size:13.5px}
+.stats{display:flex;gap:22px;flex-wrap:wrap}
+.stat b{display:block;font:600 26px/1 var(--display)}
+.stat span{color:var(--p50);font-size:12px}
+
+nav.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:0 clamp(14px,4vw,40px);background:rgba(13,13,13,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.tabs button{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:14px 12px 12px;color:var(--p70);font-weight:600;min-height:44px}
+nav.tabs button[aria-selected=true]{color:var(--paper);border-bottom-color:var(--strike)}
+nav.tabs .sp{flex:1}
+
+main{padding:20px clamp(14px,4vw,40px) 60px;max-width:1500px;margin:0 auto}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.bar .grow{flex:1 1 220px}
+.btn{border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600;border:1px solid var(--p30);background:transparent;color:var(--paper)}
+.btn:hover{border-color:var(--paper)}
+.btn.main{background:var(--strike);border-color:var(--strike);color:var(--paper)}
+.btn.main:hover{filter:brightness(1.1)}
+.btn.del{border-color:rgba(239,68,68,.6);color:#f87171}
+.btn.sm{min-height:36px;padding:6px 10px;font-size:13px}
+input[type=text],input[type=number],input[type=date],textarea,select{background:var(--void);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
+input:focus,textarea:focus,select:focus{border-color:var(--p50);outline:none}
+textarea{min-height:170px;resize:vertical;line-height:1.55}
+label.f{display:grid;gap:6px;font-size:12.5px;color:var(--p70)}
+.hint{color:var(--p50);font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--paper);color:var(--void);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
+.toast.on{opacity:1}
+
+/* Kategorije */
+.cats{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
+.card{background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px;align-content:start}
+.card .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.card .acts{display:flex;gap:8px;flex-wrap:wrap}
+.cstatus{font-size:13px;color:var(--p70)}
+.cstatus .warn{color:var(--warn)}
+.cstatus .okc{color:var(--ok)}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--p70)}
+
+/* Kostur */
+.bracket{background:var(--ink);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px}
+.bhead{display:flex;gap:12px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.bhead h2{font-size:22px}
+.bhead .meta{color:var(--p50);font-size:13px}
+.bscroll{overflow-x:auto;padding-bottom:6px}
+.rounds{display:flex;gap:18px;min-width:max-content}
+.round{display:flex;flex-direction:column;width:230px}
+.round h4{font-size:13px;color:var(--p70);font-family:var(--sans);font-weight:600;margin:0 0 8px;height:18px}
+.rcol{display:flex;flex-direction:column;justify-content:space-around;flex:1;gap:10px}
+.fight{background:var(--void);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fight .fh{display:flex;justify-content:space-between;padding:5px 10px;font-size:11.5px;color:var(--p50);border-bottom:1px solid var(--line)}
+.fight .fh b{color:var(--p70);font-weight:600}
+.side{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;padding:8px 10px;min-height:44px}
+.side+.side{border-top:1px solid var(--line)}
+.side .nm{flex:1;font-weight:600;font-size:14px;line-height:1.25}
+.side .cl{display:block;font-weight:400;font-size:11.5px;color:var(--p50)}
+.side .ck{width:20px;height:20px;border-radius:50%;border:1px solid var(--p30);flex:none;display:grid;place-items:center;font-size:12px}
+.side.win{background:var(--p10)}
+.side.win .ck{background:var(--ok);border-color:var(--ok);color:var(--void)}
+.side.lose .nm{color:var(--p50);text-decoration:line-through;text-decoration-color:var(--p30)}
+.side.tbd .nm,.side.bye .nm{color:var(--p50);font-weight:400;font-style:italic;font-size:13px}
+.side[disabled]{cursor:default}
+.side.seed .nm::after{content:" ★";color:var(--gold);font-size:12px}
+.fight.free{opacity:.55;border-style:dashed}
+.champ{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.medal{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font:700 12px var(--display);color:var(--void);background:var(--paper)}
+.medal.g{background:var(--gold)}
+.stale{border:1px solid var(--warn);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* Raspored */
+.mats{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.mat h2{font-size:20px;margin-bottom:4px}
+.mat .meta{color:var(--p50);font-size:13px;margin-bottom:10px}
+.sched{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.sched li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;background:var(--void);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.sched .no{font:700 18px var(--display);text-align:center}
+.sched .what{font-size:12px;color:var(--p50)}
+.sched .who{font-size:14px;font-weight:600}
+.sched li.done{opacity:.5}
+
+/* Rezultati */
+.res{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.pod{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.pod li{display:flex;gap:10px;align-items:center}
+.pod .cl{color:var(--p50);font-size:12.5px}
+
+dialog{background:var(--ink);color:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:420px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog p{margin:0 0 16px}
+dialog .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+
+select.how{margin:0;border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 10px;font-size:14px;background:var(--ink2)}
+.howtxt{display:none;padding:4px 10px;font-size:12px;color:var(--p70);border-top:1px solid var(--line)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;font-size:13px;font-weight:600}
+.chip:hover{border-color:var(--p50)}
+.tsel{display:flex;gap:8px;align-items:center;flex:1 1 280px;max-width:460px}
+.tsel select{flex:1}
+.tour{display:grid;gap:8px}
+.tour .meta{color:var(--p70);font-size:13px}
+.tour.on{border-color:var(--strike)}
+.sports{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+.sport{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--void);text-align:left;min-height:64px}
+.sport b{display:block;font-family:var(--display);font-size:16px}
+.sport span{color:var(--p50);font-size:12px}
+.sport[aria-pressed=true]{border-color:var(--paper);background:var(--p10)}
+@media(max-width:600px){.card .row2{grid-template-columns:1fr}.stats{gap:16px}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+
+@media print{
+  body{background:#fff;color:#000}
+  nav.tabs,.bar,.noprint,.stale,.toast{display:none!important}
+  header.top{border-bottom:1px solid #999}
+  .title p,.stat span,.bhead .meta,.round h4,.fight .fh,.side .cl,.hint{color:#444!important}
+  .bracket,.card,.fight,.sched li{background:#fff;border-color:#999;break-inside:avoid}
+  .bscroll{overflow:visible}
+  .side .nm{color:#000!important}
+  .side.win{background:#eee}
+  .howtxt{display:block}
+  .stat b{color:#000}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand-logo" id="brandLogo"></div>
-  <div class="brand-title">
-    <h1 id="brandTitle">DSG • ŽREB</h1>
-    <p>Muay Thai • Kickboxing • Kyokushin-kan • Grappling • MMA</p>
-  </div>
+<header class="top">
+  <div class="logo" id="logo">DSG</div>
+  <div class="title"><h1 id="evTitle">DSG • Žreb</h1><p id="evMeta"></p></div>
+  <div class="tsel noprint"><select id="tourSel" aria-label="Aktivni turnir"></select><button class="btn sm" data-tab="tur">Turniri</button></div>
+  <div class="stats" id="stats"></div>
 </header>
-
-<div class="wrap">
-  <div class="page-header" id="printHeader">DSG • ŽREB</div>
-
-  <!-- BRANDING CONTROL -->
-  <section class="panel branding">
-    <h2>0) Brending</h2>
-    <div class="grid-2">
-      <div class="row">
-        <label class="small">Naziv u zaglavlju</label>
-        <input type="text" id="clubName" placeholder="DSG • ŽREB" />
-      </div>
-      <div class="row">
-        <label class="small">Akcent boja</label>
-        <input type="color" id="accentColor" value="#00e5ff"/>
-      </div>
-      <div class="row">
-        <label class="small">Sekundarna boja</label>
-        <input type="color" id="accent2Color" value="#39e58c"/>
-      </div>
-      <div class="row">
-        <label class="small">Logo (PNG/JPG/SVG)</label>
-        <input type="file" id="logoFile" accept="image/*"/>
-        <div class="small">Logo ide u header i kao diskretan watermark. Čuva se lokalno.</div>
-      </div>
-      <div class="row">
-        <label class="small">Watermark jačina (0–0.2 preporuka)</label>
-        <input type="number" id="wmOpacity" min="0" max="1" step="0.01" value="0.055"/>
-      </div>
-    </div>
-    <div class="btns" style="margin-top:6px">
-      <button class="ghost" id="applyBrand">Primeni brending</button>
-      <button class="danger" id="resetBrand">Vrati podrazumevano</button>
-      <button id="print">Štampa / PDF</button>
-    </div>
-  </section>
-
-  <!-- GLOBAL CONTROLS -->
-  <section class="panel" id="controlsTop">
-    <h2>1) Kategorije & globalne akcije</h2>
-    <div class="btns">
-      <input id="newCatName" type="text" placeholder="Naziv nove kategorije (opciono)" />
-      <button id="addCategory" onclick="window.addCategoryNow()" ontouchend="window.addCategoryNow(); return false;">+ Dodaj kategoriju</button>
-      <button class="secondary" id="buildAll">Napravi žreb za sve</button>
-      <button class="ghost" id="shuffleAll">Izmešaj sve liste</button>
-      <button class="ghost" id="resetWinners">Poništi sve pobednike</button>
-      <button class="danger" id="clearAll">Očisti sve (reset)</button>
-      <button class="ghost" id="exportCSV">Izvezi rezultate (CSV)</button>
-      <button class="ghost" id="exportXLS">Izvezi rezultate (Excel)</button>
-    </div>
-    <div id="status" class="small"></div>
-  </section>
-
-  <section class="list" id="categoryList"></section>
-
-  <!-- ABSOLUTE SECTION -->
-  <section class="panel">
-    <h2>2) Apsolutna (Superfajt žreb)</h2>
-    <div class="row"><label class="checkbox"><input type="checkbox" id="absBronze" /> Uključi bronzanu borbu u Apsolutnoj</label></div>
-    <div class="row" style="margin-top:8px">
-      <label class="small">Ručni unos učesnika (opciono — privremeno isključuje auto-mode)</label>
-      <textarea id="absManual" placeholder="Unesi učesnike apsolutne… (po jedan u liniji)"></textarea>
-      <div class="btns"><button id="applyAbsManual" class="ghost">Primeni ručni unos</button></div>
-    </div>
-  </section>
-
-  <section class="brackets" id="bracketsRender"></section>
-  <section class="brackets" id="absoluteRender"></section>
-
-  <div class="page-footer" id="printFooter"></div>
-</div>
+<nav class="tabs" role="tablist" id="tabs">
+  <button role="tab" data-tab="tur">Turniri</button>
+  <button role="tab" data-tab="kat">Kategorije</button>
+  <button role="tab" data-tab="kos">Kostur</button>
+  <button role="tab" data-tab="ras">Raspored borbi</button>
+  <button role="tab" data-tab="rez">Rezultati</button>
+  <span class="sp"></span>
+  <button role="tab" data-tab="pod">Podešavanja</button>
+</nav>
+<main id="main"></main>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="dlg"><p id="dlgText"></p><div class="acts"><button class="btn" value="no" id="dlgNo">Odustani</button><button class="btn main" id="dlgYes">Potvrdi</button></div></dialog>
 
 <script>
-(function(){
-  const log = (msg)=>{ const el=document.getElementById('status'); if(!el) return; el.textContent = (el.textContent? el.textContent + '\\n' : '') + msg; };
+{
+/*CORE-START*/
+const BYE = '__BYE__';
+const nextPow2 = n => { let p = 1; while (p < n) p <<= 1; return p; };
+const rnd = n => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (e) { return Math.floor(Math.random() * n); } };
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const clean = s => String(s || '').replace(/\s+/g, ' ').trim();
 
-  // Storage with fallback
-  const STORAGE_KEY = 'zreb_state_v6_1_branding';
-  let memStore = {};
-  function safeGet(){ try{ return localStorage.getItem(STORAGE_KEY); }catch(e){ return memStore[STORAGE_KEY]||null; } }
-  function safeSet(v){ try{ localStorage.setItem(STORAGE_KEY, v); }catch(e){ memStore[STORAGE_KEY]=v; } }
-  function safeRemove(){ try{ localStorage.removeItem(STORAGE_KEY); }catch(e){ delete memStore[STORAGE_KEY]; } }
+// Jedan takmičar po redu. "Ime Prezime, Klub". Zvezdica na početku = nosilac.
+function parseList(text) {
+  const raw = String(text || '').replace(/\\n/g, '\n'); // stari zapis iz v6 je imao doslovno "\n"
+  return raw.split(/\r?\n/).map(l => {
+    let s = clean(l); if (!s) return null;
+    let seed = false;
+    if (s.startsWith('*')) { seed = true; s = clean(s.slice(1)); }
+    const i = s.indexOf(',');
+    const name = clean(i < 0 ? s : s.slice(0, i));
+    const club = i < 0 ? '' : clean(s.slice(i + 1));
+    return name ? { name, club, seed } : null;
+  }).filter(Boolean);
+}
+const listSig = list => list.map(e => (e.seed ? '*' : '') + e.name + '|' + e.club.toLowerCase()).join('\n');
 
-  const qs = s => document.querySelector(s);
-  const qsa = s => Array.from(document.querySelectorAll(s));
+// Standardni raspored nosilaca: 1 i 2 u suprotnim polovinama, 1-4 u različitim četvrtinama...
+function seedOrder(P) { let o = [1]; while (o.length < P) { const L = o.length * 2; o = o.flatMap(s => [s, L + 1 - s]); } return o; }
+// U kom kolu bi se sreli takmičari sa mesta i i j (1 = prvo kolo)
+const meetRound = (i, j) => 32 - Math.clz32(i ^ j);
 
-  // Branding DOM
-  const brandLogo = qs('#brandLogo');
-  const brandTitle = qs('#brandTitle');
-  const clubName = qs('#clubName');
-  const accentColor = qs('#accentColor');
-  const accent2Color = qs('#accent2Color');
-  const wmOpacity = qs('#wmOpacity');
-  const logoFile = qs('#logoFile');
-  const btnApplyBrand = qs('#applyBrand');
-  const btnResetBrand = qs('#resetBrand');
-  const favicon = qs('#favicon');
-  const printHeader = qs('#printHeader');
-  const printFooter = qs('#printFooter');
-  const btnPrint = qs('#print');
-
-  // Controls
-  const newCatNameInp = qs('#newCatName');
-  const btnBuildAll= qs('#buildAll');
-  const btnShuffleAll= qs('#shuffleAll');
-  const btnResetAll= qs('#resetWinners');
-  const btnClearAll= qs('#clearAll');
-  const btnCSV= qs('#exportCSV');
-  const btnXLS= qs('#exportXLS');
-  const categoryList = qs('#categoryList');
-  const bracketsRender = qs('#bracketsRender');
-  const absoluteRender = qs('#absoluteRender');
-  const absManual = qs('#absManual');
-  const btnApplyAbsManual = qs('#applyAbsManual');
-  const absBronze = qs('#absBronze');
-
-  const uid = ()=>'c'+Math.random().toString(36).slice(2,9);
-  const cleanName = s => (s||'').replace(/\\s+/g,' ').trim();
-  function randInt(n){ return Math.floor(Math.random()*n); }
-  function shuffleList(a){ for(let i=a.length-1;i>0;i--){ const j=randInt(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
-  function nextPow2(n){ let p=1; while(p<n) p<<=1; return p; }
-  function withByes(list){ const target = nextPow2(list.length); const out = list.slice(); while(out.length<target) out.push('BYE'); return out; }
-  function autoWinner(a,b){ if(a==='BYE'&&b==='BYE') return ''; if(a==='BYE') return b; if(b==='BYE') return a; return ''; }
-  function roundName(idx, total){ return (idx===total-1)?'Finale' : (idx===total-2)?'Polufinale' : (idx===0)?'Kvalifikacije / 1. kolo' : `Runda ${idx+1}`; }
-
-  let state = {
-    categories: [],
-    absolute: { competitors:[], rounds:[], bronze:{a:'',b:'',winner:''}, includeBronze:false, manual:false },
-    brand: { title:'DSG • ŽREB', accent:'#00e5ff', accent2:'#39e58c', wmOpacity:0.055, logoDataUrl:'' }
-  };
-
-  // BRANDING APPLY
-  function applyBranding(){
-    brandTitle.textContent = state.brand.title || 'Žreb';
-    printHeader.textContent = state.brand.title || 'Žreb';
-    const d = new Date();
-    printFooter.textContent = (state.brand.title||'Žreb') + ' — ' + d.toLocaleDateString() + ' · ' + d.toLocaleTimeString();
-    document.documentElement.style.setProperty('--accent', state.brand.accent||'#00e5ff');
-    document.documentElement.style.setProperty('--accent-600', state.brand.accent||'#00b8d1');
-    document.documentElement.style.setProperty('--accent2', state.brand.accent2||'#39e58c');
-    document.documentElement.style.setProperty('--wm-opacity', state.brand.wmOpacity || 0.055);
-    if(state.brand.logoDataUrl){
-      brandLogo.style.backgroundImage = `url("${state.brand.logoDataUrl}")`;
-      document.documentElement.style.setProperty('--wm-url', `url("${state.brand.logoDataUrl}")`);
-      favicon.href = state.brand.logoDataUrl;
-    } else {
-      brandLogo.style.backgroundImage = 'none';
-      document.documentElement.style.setProperty('--wm-url', 'none');
-      favicon.href = '';
-    }
-    // Inputs sync
-    clubName.value = state.brand.title;
-    accentColor.value = state.brand.accent;
-    accent2Color.value = state.brand.accent2;
-    wmOpacity.value = state.brand.wmOpacity;
-  }
-
-  function readFileAsDataURL(file){
-    return new Promise((resolve,reject)=>{
-      const fr = new FileReader();
-      fr.onload = ()=> resolve(fr.result);
-      fr.onerror = reject;
-      fr.readAsDataURL(file);
-    });
-  }
-
-  logoFile.addEventListener('change', async ()=>{
-    const f = logoFile.files && logoFile.files[0];
-    if(!f) return;
-    try{
-      const dataUrl = await readFileAsDataURL(f);
-      state.brand.logoDataUrl = dataUrl;
-      save(); applyBranding(); renderAll();
-      log('Logo učitan.');
-    }catch(e){ log('Greška pri učitavanju logotipa.'); }
-  });
-
-  btnApplyBrand.addEventListener('click', ()=>{
-    state.brand.title = cleanName(clubName.value) || 'Žreb';
-    state.brand.accent = accentColor.value || '#00e5ff';
-    state.brand.accent2 = accent2Color.value || '#39e58c';
-    state.brand.wmOpacity = parseFloat(wmOpacity.value||'0.055');
-    save(); applyBranding(); renderAll(); log('Brending primenjen.');
-  });
-  btnResetBrand.addEventListener('click', ()=>{
-    state.brand = { title:'DSG • ŽREB', accent:'#00e5ff', accent2:'#39e58c', wmOpacity:0.055, logoDataUrl: state.brand.logoDataUrl||'' };
-    save(); applyBranding(); renderAll(); log('Brending resetovan (boje i naslov).');
-  });
-
-  // CORE
-  function buildInitialRounds(names){
-    const seeded = withByes(names);
-    const matches = [];
-    for(let i=0;i<seeded.length;i+=2){
-      matches.push({ a: seeded[i]||'', b: seeded[i+1]||'', winner:autoWinner(seeded[i], seeded[i+1]) });
-    }
-    const rounds = [matches];
-    let n = matches.length;
-    while(n>1){ n = Math.ceil(n/2); const next = []; for(let i=0;i<n;i++) next.push({a:'',b:'',winner:''}); rounds.push(next); }
-    return rounds;
-  }
-  function propagate(div){
-    const rounds = div.rounds;
-    for(let r=0; r<rounds.length-1; r++){
-      const cur = rounds[r], nxt = rounds[r+1];
-      for(let i=0;i<cur.length;i+=2){
-        const left = cur[i], right = cur[i+1] || {winner:''};
-        const idx = Math.floor(i/2);
-        nxt[idx].a = left.winner || '';
-        nxt[idx].b = right.winner || '';
-        const w = autoWinner(nxt[idx].a||'', nxt[idx].b||'');
-        if(w) nxt[idx].winner = w;
-        else if(nxt[idx].winner && ![nxt[idx].a,nxt[idx].b].includes(nxt[idx].winner)) nxt[idx].winner='';
-      }
-    }
-    div.bronze = {a:'', b:'', winner: (div.bronze && div.bronze.winner) || ''};
-    if(rounds.length >= 2){
-      const semis = rounds[rounds.length-2];
-      if(semis.length >= 2){
-        const s1 = semis[0], s2 = semis[1];
-        const s1loser = (s1.winner && s1.a && s1.b) ? ((s1.winner===s1.a)? s1.b : s1.a) : '';
-        const s2loser = (s2.winner && s2.a && s2.b) ? ((s2.winner===s2.a)? s2.b : s2.a) : '';
-        div.bronze.a = s1loser || '';
-        div.bronze.b = s2loser || '';
-        const w = autoWinner(div.bronze.a||'', div.bronze.b||'');
-        if(w) div.bronze.winner = w; else if(div.bronze.winner && div.bronze.winner!==div.bronze.a && div.bronze.winner!==div.bronze.b) div.bronze.winner='';
-      }
-    }
-  }
-  function getChampion(div){ if(!div.rounds.length) return ''; const f = div.rounds[div.rounds.length-1][0]; return f ? (f.winner||'') : ''; }
-
-  function renderMatch(container, key, matchObj, onChange){
-    const id = key + '_' + Math.random().toString(36).slice(2);
-    const aId = id+'_a', bId = id+'_b';
-    const isABye = matchObj.a==='BYE', isBBye = matchObj.b==='BYE';
-    const root = document.createElement('div'); root.className = 'match';
-    const aRow = document.createElement('div');
-    aRow.className = 'fighter'+(matchObj.winner===matchObj.a && matchObj.a ? ' winner':'' )+(isABye?' bye':'');
-    aRow.innerHTML = `<input type="radio" name="${id}" id="${aId}" ${(matchObj.winner===matchObj.a && matchObj.a)?'checked':''} ${(isABye || !matchObj.a)?'disabled':''} />
-                      <label for="${aId}">${matchObj.a || '—'}</label>`;
-    const bRow = document.createElement('div');
-    bRow.className = 'fighter'+(matchObj.winner===matchObj.b && matchObj.b ? ' winner':'' )+(isBBye?' bye':'');
-    bRow.innerHTML = `<input type="radio" name="${id}" id="${bId}" ${(matchObj.winner===matchObj.b && matchObj.b)?'checked':''} ${(isBBye || !matchObj.b)?'disabled':''} />
-                      <label for="${bId}">${matchObj.b || '—'}</label>`;
-    const pair = document.createElement('div'); pair.className = 'pair';
-    pair.appendChild(aRow); pair.appendChild(bRow);
-    root.appendChild(pair);
-    root.addEventListener('change', (e)=>{ matchObj.winner = (e.target.id===aId)? matchObj.a : matchObj.b; onChange && onChange(); });
-    container.appendChild(root);
-  }
-
-  function renderDivision(div, mount, label){
-    const wrapper = document.createElement('div'); wrapper.className = 'bracket';
-    const infoByes = Math.max(0, nextPow2(div.competitors.length) - div.competitors.length);
-    wrapper.innerHTML = `<div class="bracket-header"><h3>${label}</h3><div class="small">Ukupno: ${div.competitors.length}${infoByes?` · BYE: ${infoByes}`:''}</div></div>`;
-    const roundsRoot = document.createElement('div'); roundsRoot.className = 'rounds';
-    div.rounds.forEach((round, rIdx)=>{
-      const roundEl = document.createElement('div'); roundEl.className='round';
-      roundEl.innerHTML = `<h4>${roundName(rIdx, div.rounds.length)}</h4>`;
-      round.forEach((m, i)=>{ renderMatch(roundEl, `${label}_r${rIdx}_m${i}`, m, ()=>{ propagate(div); save(); autoUpdateAbsolute(); renderAll(); }); });
-      roundsRoot.appendChild(roundEl);
-    });
-    wrapper.appendChild(roundsRoot);
-    const bronzeTitle = document.createElement('div'); bronzeTitle.className='section-title'; bronzeTitle.textContent = `Borba za 3. mesto (${label})`;
-    const bronzeRoot = document.createElement('div'); bronzeRoot.className='rounds';
-    if(div.rounds.length>=2){
-      const bronzeRound = document.createElement('div'); bronzeRound.className='round';
-      bronzeRound.innerHTML = `<h4>Bronzana borba</h4>`;
-      renderMatch(bronzeRound, `${label}_bronze`, div.bronze, ()=>{ save(); renderAll(); });
-      bronzeRoot.appendChild(bronzeRound);
-    } else {
-      const note = document.createElement('div'); note.className='small'; note.style.padding='8px';
-      note.textContent = 'Bronzana borba se pojavljuje kada postoje polufinala (≥ 4 takmičara).';
-      bronzeRoot.appendChild(note);
-    }
-    wrapper.appendChild(bronzeTitle); wrapper.appendChild(bronzeRoot);
-    mount.appendChild(wrapper);
-  }
-
-  function renderAbsolute(){
-    absoluteRender.innerHTML='';
-    const abs = state.absolute;
-    if(!abs.rounds.length){
-      const p = document.createElement('div'); p.className='small'; p.textContent='Apsolutna još nije napravljena.';
-      absoluteRender.appendChild(p); return;
-    }
-    const label = 'Apsolutna';
-    const wrap = document.createElement('div'); wrap.className='bracket';
-    const infoByes = Math.max(0, nextPow2(abs.competitors.length) - abs.competitors.length);
-    wrap.innerHTML = `<div class="bracket-header"><h3>${label}</h3><div class="small">Učesnici: ${abs.competitors.length}${infoByes?` · BYE: ${infoByes}`:''} ${abs.manual?'(ručni unos)':'(auto)'}</div></div>`;
-    const roundsRoot = document.createElement('div'); roundsRoot.className='rounds';
-    abs.rounds.forEach((round, rIdx)=>{
-      const roundEl = document.createElement('div'); roundEl.className='round';
-      roundEl.innerHTML = `<h4>${roundName(rIdx, abs.rounds.length)}</h4>`;
-      round.forEach((m,i)=>{ renderMatch(roundEl, `ABS_r${rIdx}_m${i}`, m, ()=>{ propagate(abs); save(); renderAll(); }); });
-      roundsRoot.appendChild(roundEl);
-    });
-    wrap.appendChild(roundsRoot);
-    if(abs.includeBronze){
-      const bronzeTitle = document.createElement('div'); bronzeTitle.className='section-title'; bronzeTitle.textContent='Borba za 3. mesto (Apsolutna)';
-      const bronzeRoot = document.createElement('div'); bronzeRoot.className='rounds';
-      if(abs.rounds.length>=2){
-        const bronzeRound = document.createElement('div'); bronzeRound.className='round';
-        bronzeRound.innerHTML = `<h4>Bronzana borba</h4>`;
-        renderMatch(bronzeRound, `ABS_bronze`, abs.bronze, ()=>{ save(); renderAll(); });
-        bronzeRoot.appendChild(bronzeRound);
-      } else {
-        const note = document.createElement('div'); note.className='small'; note.style.padding='8px';
-        note.textContent = 'Bronzana borba se pojavljuje kada postoje polufinala (≥ 4 učesnika).';
-        bronzeRoot.appendChild(note);
-      }
-      wrap.appendChild(bronzeTitle); wrap.appendChild(bronzeRoot);
-    }
-    absoluteRender.appendChild(wrap);
-  }
-
-  function renderAll(){
-    // forms
-    categoryList.innerHTML='';
-    state.categories.forEach(c=>{
-      const card = document.createElement('div');
-      card.className = 'category-card';
-      card.innerHTML = `
-        <div class="grid-2">
-          <div class="row">
-            <label class="small">Naziv kategorije</label>
-            <input type="text" value="${c.name}" data-role="name" />
-          </div>
-          <div class="row">
-            <label class="small">Takmičari (jedan po liniji)</label>
-            <textarea data-role="list"></textarea>
-          </div>
-        </div>
-        <div class="category-actions">
-          <button data-act="build">Napravi žreb</button>
-          <button class="secondary" data-act="shuffle">Izmešaj listu</button>
-          <button class="ghost" data-act="reset">Poništi pobednike</button>
-          <button class="danger" data-act="remove">Ukloni kategoriju</button>
-        </div>
-        <div class="small">Ukupno: <span data-role="count">0</span></div>
-      `;
-      const nameInp = card.querySelector('[data-role="name"]');
-      const listTxt = card.querySelector('[data-role="list"]');
-      const countEl = card.querySelector('[data-role="count"]');
-      const btnBuild = card.querySelector('[data-act="build"]');
-      const btnShuffle = card.querySelector('[data-act="shuffle"]');
-      const btnReset = card.querySelector('[data-act="reset"]');
-      const btnRemove = card.querySelector('[data-act="remove"]');
-
-      function syncCount(){ countEl.textContent = c.competitors.length; }
-      function syncList(){ listTxt.value = c.competitors.join('\\n'); }
-
-      nameInp.addEventListener('input', ()=>{ c.name = cleanName(nameInp.value)||'Kategorija'; save(); renderAll(); });
-      listTxt.addEventListener('input', ()=>{ c.competitors = listTxt.value.split('\\n').map(s=>cleanName(s)).filter(Boolean); syncCount(); save(); });
-
-      btnBuild.addEventListener('click', ()=>{ c.rounds = buildInitialRounds(c.competitors); propagate(c); save(); autoUpdateAbsolute(true); renderAll(); });
-      btnShuffle.addEventListener('click', ()=>{ const arr = listTxt.value.split('\\n').map(s=>cleanName(s)).filter(Boolean); listTxt.value = shuffleList(arr).join('\\n'); listTxt.dispatchEvent(new Event('input')); });
-      btnReset.addEventListener('click', ()=>{ c.rounds.forEach(r=>r.forEach(m=>m.winner = autoWinner(m.a,m.b))); c.bronze.winner = autoWinner(c.bronze.a||'', c.bronze.b||''); propagate(c); save(); autoUpdateAbsolute(true); renderAll(); });
-      btnRemove.addEventListener('click', ()=>{ if(!confirm(`Ukloniti kategoriju "${c.name}"?`)) return; state.categories = state.categories.filter(x=>x!==c); save(); autoUpdateAbsolute(true); renderAll(); });
-
-      syncList(); syncCount();
-      categoryList.appendChild(card);
-    });
-
-    // Brackets
-    bracketsRender.innerHTML='';
-    state.categories.forEach(c=> renderDivision(c, bracketsRender, c.name));
-    renderAbsolute();
-  }
-
-  // Export
-  function roundNameExport(div){ return div.rounds.map((_,i)=>roundName(i,div.rounds.length)); }
-  function buildCSV(){
-    function roundRows(label, div){
-      const rows=[];
-      for(let r=0;r<div.rounds.length;r++){
-        const rn=roundName(r,div.rounds.length);
-        const round=div.rounds[r];
-        for(let i=0;i<round.length;i++){
-          const m=round[i];
-          rows.push([label,rn,i+1,m.a||'',m.b||'',m.winner||'']);
-        }
-      }
-      if(div.rounds.length>=2) rows.push([label,'Bronzana borba',1,div.bronze.a||'',div.bronze.b||'',div.bronze.winner||'']);
-      return rows;
-    }
-    const header=['Divizija','Runda','Borba #','Bork A','Bork B','Pobednik']; let rows=[header];
-    state.categories.forEach(c=> rows = rows.concat(roundRows(c.name,c)));
-    if(state.absolute.rounds.length) rows = rows.concat(roundRows('Apsolutna',state.absolute));
-    return rows.map(r=>r.map(cell=>{ const s=(cell??'').toString(); return /[",\n]/.test(s)? '"'+s.replace(/"/g,'""')+'"' : s; }).join(',')).join('\r\n');
-  }
-  function buildXLSHtml(){
-    function esc(s){ return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-    let html='<html><head><meta charset="UTF-8"></head><body>';
-    state.categories.forEach(c=>{
-      html+=`<h3>${esc(c.name)}</h3>`;
-      html+='<table border="1"><tr><th>Runda</th><th>Borba #</th><th>Bork A</th><th>Bork B</th><th>Pobednik</th></tr>';
-      c.rounds.forEach((round,rIdx)=>{ const rn=esc(roundName(rIdx,c.rounds.length)); round.forEach((m,i)=>{ html+=`<tr><td>${rn}</td><td>${i+1}</td><td>${esc(m.a||'')}</td><td>${esc(m.b||'')}</td><td>${esc(m.winner||'')}</td></tr>`; }); });
-      if(c.rounds.length>=2){ html+=`<tr><td>Bronzana borba</td><td>1</td><td>${esc(c.bronze.a||'')}</td><td>${esc(c.bronze.b||'')}</td><td>${esc(c.bronze.winner||'')}</td></tr>`; }
-      html+='</table><br/>';
-    });
-    if(state.absolute.rounds.length){
-      html+='<h3>Apsolutna</h3><table border="1"><tr><th>Runda</th><th>Borba #</th><th>Bork A</th><th>Bork B</th><th>Pobednik</th></tr>';
-      state.absolute.rounds.forEach((round,rIdx)=>{ const rn=esc(roundName(rIdx,state.absolute.rounds.length)); round.forEach((m,i)=>{ html+=`<tr><td>${rn}</td><td>${i+1}</td><td>${esc(m.a||'')}</td><td>${esc(m.b||'')}</td><td>${esc(m.winner||'')}</td></tr>`; }); });
-      if(state.absolute.rounds.length>=2){ html+=`<tr><td>Bronzana borba</td><td>1</td><td>${esc(state.absolute.bronze.a||'')}</td><td>${esc(state.absolute.bronze.b||'')}</td><td>${esc(state.absolute.bronze.winner||'')}</td></tr>`; }
-      html+='</table>';
-    }
-    html+='</body></html>'; return html;
-  }
-
-  // Save/Load/Add
-  function save(){ safeSet(JSON.stringify(state)); }
-  function load(){ const raw = safeGet(); if(!raw) return false; try{ state = JSON.parse(raw); return true; } catch(e){ log('Greška pri učitavanju stanja.'); return false; } }
-  function addCategory(name, list){
-    const c = { id: uid(), name: name||'Nova kategorija', competitors: (list||[]).slice(), rounds: [], bronze:{a:'',b:'',winner:''} };
-    state.categories.push(c); save(); return c;
-  }
-
-  // Expose API
-  window.addCategoryNow = function(){
-    try{
-      const name = cleanName(newCatNameInp.value)||'Nova kategorija';
-      const c = addCategory(name, []);
-      newCatNameInp.value='';
-      renderAll();
-      log('Dodato: ' + c.name);
-      requestAnimationFrame(()=>{
-        const inputs = qsa('.category-card input[data-role="name"]');
-        if(inputs.length){ const el = inputs[inputs.length-1]; el.focus(); el.select && el.select(); el.scrollIntoView({behavior:'smooth', block:'center'}); }
+function buildDraw(entries) {
+  const n = entries.length;
+  const fighters = {}; entries.forEach((e, i) => fighters['f' + i] = { name: e.name, club: e.club || '', seed: !!e.seed });
+  if (n === 0) return null;
+  if (n === 1) return { fighters, single: 'f0', rounds: [], bronze: null, sig: listSig(entries) };
+  const P = nextPow2(n), order = seedOrder(P);
+  const slots = order.map(s => s > n ? BYE : undefined); // slobodni prolazi idu nosiocima 1..(P-n), po jedan u borbi
+  const ids = Object.keys(fighters);
+  const seeds = ids.filter(id => fighters[id].seed);
+  seeds.forEach((id, k) => { slots[order.indexOf(k + 1)] = id; });
+  const ck = id => fighters[id].club ? fighters[id].club.toLowerCase() : '#' + id;
+  const L = Math.log2(P);
+  // Za svako mesto: koliko takmičara istog kluba bi tu sreo u 1., 2., 3. kolu... Manje ranih susreta je bolje.
+  const vec = (sl, i, c) => { const v = Array(L + 1).fill(0); sl.forEach((s, j) => { if (j !== i && s && s !== BYE && ck(s) === c) v[meetRound(i, j)]++; }); return v; };
+  const cmp = (a, b) => { for (let r = 1; r <= L; r++) if (a[r] !== b[r]) return a[r] - b[r]; return 0; };
+  const nonSeed = ids.filter(id => !fighters[id].seed);
+  let best = null, bestCost = null;
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const sl = slots.slice();
+    const groups = {};
+    shuffle(nonSeed.slice()).forEach(id => (groups[ck(id)] = groups[ck(id)] || []).push(id));
+    const rest = shuffle(Object.values(groups)).sort((a, b) => b.length - a.length).flat();
+    for (const id of rest) {
+      let bv = null, cand = [];
+      sl.forEach((s, i) => {
+        if (s !== undefined) return;
+        const v = vec(sl, i, ck(id)), c = bv ? cmp(v, bv) : -1;
+        if (c < 0) { bv = v; cand = [i]; } else if (c === 0) cand.push(i);
       });
-    }catch(e){ log('Greška prilikom dodavanja: ' + (e?.message||e)); }
-  };
-
-  function championsFromAllCategories(){ const names=[]; state.categories.forEach(c=>{ const champ=getChampion(c); if(champ) names.push(champ); }); return names; }
-  function buildAbsolute(names){ state.absolute.competitors = names; state.absolute.rounds = buildInitialRounds(names); propagate(state.absolute); }
-  function autoUpdateAbsolute(force=false){
-    if(state.absolute.manual) return;
-    const names = championsFromAllCategories();
-    if(force || JSON.stringify(names)!==JSON.stringify(state.absolute.competitors)){ buildAbsolute(names); save(); renderAbsolute(); }
-  }
-
-  function init(forceFresh=false){
-    const loaded = (!forceFresh && load());
-    if(!loaded){
-      addCategory('-70 kg', ['Đurađ','Dragoš','Bogdan','Filip','Neca','Ognjen G.','Aca R.']);
-      addCategory('70+ kg', ['Andrej','Luka S.','Strahinja','Đole','Aca P.','Ognjen D.']);
-      state.absolute = { competitors:[], rounds:[], bronze:{a:'',b:'',winner:''}, includeBronze:false, manual:false };
-      state.brand = state.brand || { title:'DSG • ŽREB', accent:'#00e5ff', accent2:'#39e58c', wmOpacity:0.055, logoDataUrl:'' };
-      save();
+      sl[cand[rnd(cand.length)]] = id;
     }
-    if(!state.categories.some(c=>c.rounds.length)){ state.categories.forEach(c=>{ c.rounds = buildInitialRounds(c.competitors); propagate(c); }); }
-    applyBranding();
-    autoUpdateAbsolute(true);
-    renderAll();
-    log('Spremno. Učitaj logo u sekciji Brending ili odmah kreiraj žreb.');
+    const cost = Array(L + 1).fill(0);
+    sl.forEach((s, i) => { if (s && s !== BYE) vec(sl, i, ck(s)).forEach((x, r) => cost[r] += x); });
+    if (!best || cmp(cost, bestCost) < 0) { best = sl; bestCost = cost; }
+    if (cost.every(x => x === 0)) break;
   }
-
-  btnBuildAll.addEventListener('click', ()=>{ state.categories.forEach(c=>{ c.rounds = buildInitialRounds(c.competitors); propagate(c); }); save(); autoUpdateAbsolute(true); renderAll(); });
-  btnShuffleAll.addEventListener('click', ()=>{ state.categories.forEach(c=>{ c.competitors = shuffleList(c.competitors.slice()); }); save(); renderAll(); });
-  btnResetAll.addEventListener('click', ()=>{
-    state.categories.forEach(c=>{ c.rounds.forEach(r=>r.forEach(m=>m.winner = autoWinner(m.a,m.b))); c.bronze.winner = autoWinner(c.bronze.a||'', c.bronze.b||''); propagate(c); });
-    state.absolute.rounds.forEach(r=>r.forEach(m=>m.winner = autoWinner(m.a,m.b))); state.absolute.bronze.winner = autoWinner(state.absolute.bronze.a||'', state.absolute.bronze.b||''); propagate(state.absolute);
-    save(); autoUpdateAbsolute(true); renderAll(); log('Pobednici poništeni.');
+  best.forEach((s, i) => slots[i] = s);
+  const r0 = [];
+  for (let i = 0; i < P; i += 2) r0.push({ a: slots[i], b: slots[i + 1], w: autoW(slots[i], slots[i + 1]) });
+  const rounds = [r0];
+  for (let m = r0.length / 2; m >= 1; m /= 2) rounds.push(Array.from({ length: m }, () => ({ a: null, b: null, w: null })));
+  const d = { fighters, rounds, bronze: { a: null, b: null, w: null }, sig: listSig(entries) };
+  propagate(d);
+  return d;
+}
+function autoW(a, b) { if (a === BYE && b && b !== BYE) return b; if (b === BYE && a && a !== BYE) return a; return null; }
+const real = x => x && x !== BYE;
+function propagate(d) {
+  if (!d || d.single) return;
+  const R = d.rounds;
+  for (let r = 1; r < R.length; r++) R[r].forEach((m, k) => {
+    m.a = R[r - 1][2 * k].w || null; m.b = R[r - 1][2 * k + 1].w || null;
+    if (m.w && m.w !== m.a && m.w !== m.b) m.w = null;
+    if (!m.w) m.how = '';
   });
-  btnClearAll.addEventListener('click', ()=>{ if(!confirm('Potvrdi reset svih podataka?')) return; safeRemove(); state = { categories:[], absolute:{competitors:[], rounds:[], bronze:{a:'',b:'',winner:''}, includeBronze:false, manual:false}, brand:{ title:'DSG • ŽREB', accent:'#00e5ff', accent2:'#39e58c', wmOpacity:0.055, logoDataUrl: state.brand.logoDataUrl||'' } }; init(true); log('Resetovano.'); });
-  btnCSV.addEventListener('click', ()=>{ const csv=buildCSV(); const blob=new Blob([csv], {type:'text/csv;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='rezultati_zreb_v6_1.csv'; a.click(); });
-  btnXLS.addEventListener('click', ()=>{ const html=buildXLSHtml(); const blob=new Blob([html], {type:'application/vnd.ms-excel'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='rezultati_zreb_v6_1.xls'; a.click(); });
-  btnPrint.addEventListener('click', ()=>window.print());
-  absBronze.addEventListener('change', ()=>{ state.absolute.includeBronze = !!absBronze.checked; save(); renderAbsolute(); }, {passive:true});
-  btnApplyAbsManual.addEventListener('click', ()=>{ const names = absManual.value.split('\\n').map(s=>cleanName(s)).filter(Boolean); state.absolute.manual = names.length>0; if(state.absolute.manual){ buildAbsolute(names); } else { autoUpdateAbsolute(true); } save(); renderAll(); log(state.absolute.manual?'Apsolutna: ručni režim':'Apsolutna: auto režim'); });
+  const br = d.bronze || (d.bronze = { a: null, b: null, w: null });
+  br.auto = false;
+  if (R.length >= 2) {
+    const semis = R[R.length - 2];
+    const los = semis.map(m => (m.w && real(m.a) && real(m.b)) ? (m.w === m.a ? m.b : m.a) : null);
+    br.a = los[0]; br.b = los[1];
+    if (semis.some(m => m.a === BYE || m.b === BYE)) { br.auto = true; br.w = los[0] || los[1] || null; }
+    else if (br.w && br.w !== br.a && br.w !== br.b) br.w = null;
+    if (!br.w) br.how = '';
+  } else { br.a = br.b = br.w = null; }
+}
+function resetResults(d) {
+  if (!d || d.single) return;
+  d.rounds.forEach((rd, r) => rd.forEach(m => { m.w = r === 0 ? autoW(m.a, m.b) : null; m.how = ''; }));
+  if (d.bronze) { d.bronze.w = null; d.bronze.how = ''; }
+  propagate(d);
+}
+function hasResults(d) { return !!d && !d.single && (d.rounds.some((rd, r) => rd.some(m => m.w && !(r === 0 && autoW(m.a, m.b)))) || !!(d.bronze && d.bronze.w && !d.bronze.auto)); }
+function podium(d, mode) {
+  if (!d) return null;
+  if (d.single) return { g: d.single, s: null, b: [] };
+  const R = d.rounds, f = R[R.length - 1][0];
+  const g = f.w || null, s = g ? (g === f.a ? f.b : f.a) : null;
+  let b = [];
+  if (R.length >= 2) {
+    if (mode === 'double' || d.bronze.auto) b = [d.bronze.a, d.bronze.b].filter(Boolean);
+    else if (d.bronze.w) b = [d.bronze.w];
+  }
+  return { g, s, b };
+}
+function stageName(stage, r) { return ['Finale', 'Polufinale', 'Četvrtfinale', 'Osmina finala', 'Šesnaestina finala'][stage] || (r + 1) + '. kolo'; }
 
-  init();
-})();
+// Redosled borbi: prvo ranija kola svih kategorija, pa polufinala, bronze, finala. Apsolutna na kraju.
+function buildSchedule(cats, abs, mats) {
+  const M = Math.max(1, Math.min(8, mats | 0 || 1));
+  const items = [], load = Array(M).fill(0), catMat = {};
+  const fightsOf = (cat, d, isAbs) => {
+    const out = [];
+    if (!d || d.single) return out;
+    const R = d.rounds.length;
+    d.rounds.forEach((rd, r) => rd.forEach((m, k) => {
+      if (m.a === BYE || m.b === BYE) return;
+      out.push({ cat, isAbs, r, k, key: (R - 1 - r) * 2, id: cat.id + ':' + r + ':' + k });
+    }));
+    if (R >= 2 && cat.bronzeMode !== 'double' && !d.bronze.auto) out.push({ cat, isAbs, r: 'b', k: 0, key: 1, id: cat.id + ':b' });
+    return out;
+  };
+  const per = cats.map(c => ({ c, f: fightsOf(c, c.draw, false) }));
+  per.filter(x => x.c.mat !== 'auto').forEach(x => { const m = Math.min(M - 1, +x.c.mat); catMat[x.c.id] = m; load[m] += x.f.length; });
+  per.filter(x => x.c.mat === 'auto').sort((a, b) => b.f.length - a.f.length).forEach(x => {
+    let m = 0; for (let i = 1; i < M; i++) if (load[i] < load[m]) m = i;
+    catMat[x.c.id] = m; load[m] += x.f.length;
+  });
+  const ci = {}; cats.forEach((c, i) => ci[c.id] = i);
+  per.forEach(x => x.f.forEach(f => { f.mat = catMat[x.c.id]; items.push(f); }));
+  items.sort((a, b) => b.key - a.key || a.mat - b.mat || ci[a.cat.id] - ci[b.cat.id] || (a.r === 'b' ? 99 : a.r) - (b.r === 'b' ? 99 : b.r) || a.k - b.k);
+  if (abs) {
+    const af = fightsOf(abs, abs.draw, true); af.forEach(f => f.mat = 0);
+    af.sort((a, b) => b.key - a.key || a.k - b.k); items.push(...af);
+  }
+  const byId = {}; items.forEach((f, i) => { f.no = i + 1; byId[f.id] = f; });
+  return { items, byId, M };
+}
+/*CORE-END*/
+
+const KEY = 'dsg_zreb_v8', V7 = 'dsg_zreb_v7', OLD = 'zreb_state_v6_1_branding';
+const mem = {};
+const sget = k => { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } };
+const sset = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; } };
+const sdel = k => { try { localStorage.removeItem(k); } catch (e) { delete mem[k]; } };
+const uid = () => 'c' + Math.random().toString(36).slice(2, 9);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = s => document.querySelector(s);
+const matLetter = i => String.fromCharCode(65 + i);
+
+// Šabloni po sportu. Sve što upišu može da se menja u Podešavanjima turnira.
+const SPORTS = {
+  grappling: { label: 'Grappling', rounds: 1, roundMin: 6, methods: ['Predaja', 'Poeni', 'Prednost', 'Odluka sudija', 'Diskvalifikacija', 'Predaja borbe (WO)'], bronze: 'double', absOn: true, weights: ['-62 kg', '-70 kg', '-77 kg', '-84 kg', '-92 kg', '+92 kg'] },
+  mma: { label: 'MMA', rounds: 3, roundMin: 3, methods: ['KO', 'TKO', 'Predaja', 'Odluka sudija', 'Diskvalifikacija', 'Predaja borbe (WO)'], bronze: 'fight', absOn: true, weights: ['-57 kg', '-61 kg', '-66 kg', '-70 kg', '-77 kg', '-84 kg', '-93 kg', '+93 kg'] },
+  ufc: { label: 'UFC video igra', rounds: 3, roundMin: 5, methods: ['KO', 'TKO', 'Predaja', 'Odluka', 'Predaja meča'], bronze: 'fight', absOn: false, weights: [], firstCat: 'Svi igrači' },
+  custom: { label: 'Drugo', rounds: 1, roundMin: 3, methods: ['Pobeda'], bronze: 'fight', absOn: true, weights: [] }
+};
+const SAMPLE = [
+  ['-70 kg', '*Petar Antić, DSG\nVuk Bogdanović, Sever\nLazar Cvetić, DSG\nMilan Dimić, Bober\nStefan Erić, Sever\nNemanja Filić, Bober\nJovan Gajić, DSG'],
+  ['+70 kg', 'Uroš Hadžić, DSG\nMihajlo Ilić, Sever\nDušan Jović, Bober\nVladimir Kostić, DSG\nIgor Lalić, Sever\nPavle Marić, Bober']
+];
+const newCat = (name, text, bronze) => ({ id: uid(), name: name || 'Nova kategorija', text: text || '', bronzeMode: bronze || 'fight', mat: 'auto', draw: null, drawnAt: null });
+const newAbs = bronze => ({ id: 'ABS', name: 'Apsolutna', manual: false, manualText: '', bronzeMode: bronze || 'fight', draw: null, drawnAt: null });
+function newTournament(sport, name, date) {
+  const sp = SPORTS[sport] || SPORTS.custom;
+  return { id: uid(), name: name || sp.label + ' turnir', sport: sport in SPORTS ? sport : 'custom', date: date || '', place: '', mats: 1,
+    rounds: sp.rounds, roundMin: sp.roundMin, methods: sp.methods.join(', '), absOn: sp.absOn, bronze: sp.bronze,
+    cats: sp.firstCat ? [newCat(sp.firstCat, '', sp.bronze)] : [], abs: newAbs(sp.bronze), created: Date.now() };
+}
+function fresh() {
+  const t = newTournament('mma', 'Primer: MMA turnir u klubu');
+  t.cats = SAMPLE.map(([n, x]) => newCat(n, x, 'fight'));
+  return { v: 8, tab: 'kat', logo: '', active: t.id, tours: [t] };
+}
+const T = () => S.tours.find(t => t.id === S.active) || S.tours[0];
+const methodsOf = t => String(t.methods || '').split(',').map(clean).filter(Boolean);
+
+let S;
+function load() {
+  const raw = sget(KEY);
+  if (raw) { try { S = JSON.parse(raw); if (S && S.v === 8 && S.tours && S.tours.length) return; } catch (e) {} }
+  S = fresh();
+  const v7 = sget(V7); // prenos iz v7: sve postaje jedan turnir
+  if (v7) {
+    try {
+      const o = JSON.parse(v7);
+      const title = o.ev && o.ev.title && o.ev.title !== 'DSG • Žreb' ? o.ev.title : 'Postojeći turnir';
+      const t = newTournament('custom', title);
+      Object.assign(t, { date: (o.ev && o.ev.date) || '', place: (o.ev && o.ev.place) || '', mats: 1, cats: (o.cats || []).map(c => Object.assign(c, { mat: 'auto' })), abs: o.abs || newAbs() });
+      S.tours = [t]; S.active = t.id; S.logo = (o.ev && o.ev.logo) || '';
+      return;
+    } catch (e) {}
+  }
+  const old = sget(OLD); // prenos iz v6: kategorije, naslov i logo
+  if (old) {
+    try {
+      const o = JSON.parse(old);
+      const t = newTournament('custom', (o.brand && o.brand.title) || 'Postojeći turnir');
+      if (o.categories && o.categories.length) t.cats = o.categories.map(c => newCat(c.name, (c.competitors || []).join('\n').replace(/\\n/g, '\n')));
+      S.tours = [t]; S.active = t.id; S.logo = (o.brand && o.brand.logoDataUrl) || '';
+    } catch (e) {}
+  }
+}
+const save = () => sset(KEY, JSON.stringify(S));
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600); }
+function ask(text, yes) {
+  const d = $('#dlg');
+  if (!d.showModal) return Promise.resolve(true);
+  $('#dlgText').textContent = text; $('#dlgYes').textContent = yes || 'Potvrdi';
+  return new Promise(res => {
+    const done = v => { d.close(); $('#dlgYes').onclick = $('#dlgNo').onclick = null; res(v); };
+    $('#dlgYes').onclick = () => done(true); $('#dlgNo').onclick = () => done(false);
+    d.oncancel = () => res(false);
+    d.showModal();
+  });
+}
+const stamp = () => { const d = new Date(); return d.toLocaleDateString('sr-RS') + ' u ' + d.toLocaleTimeString('sr-RS', { hour: '2-digit', minute: '2-digit' }); };
+
+// ---- Apsolutna: pobednici kategorija, ili ručni unos ----
+function absEntries() {
+  if (T().abs.manual) return parseList(T().abs.manualText);
+  const out = [];
+  T().cats.forEach(c => { const p = podium(c.draw, c.bronzeMode); if (p && p.g) { const f = c.draw.fighters[p.g]; out.push({ name: f.name, club: f.club, seed: false }); } });
+  return out;
+}
+function syncAbs(force) {
+  if (!T().absOn) { T().abs.draw = null; return; }
+  const e = absEntries();
+  if (e.length < 2) { T().abs.draw = null; return; }
+  if (force || !T().abs.draw || T().abs.draw.sig !== listSig(e)) { T().abs.draw = buildDraw(e); T().abs.drawnAt = stamp(); }
+}
+
+// ---- Prikaz ----
+let SCH = null;
+function render() {
+  syncAbs(false);
+  SCH = buildSchedule(T().cats, T().abs.draw ? T().abs : null, T().mats);
+  save();
+  $('#evTitle').textContent = T().name || 'DSG • Žreb';
+  $('#evMeta').textContent = tourMeta(T());
+  $('#tourSel').innerHTML = S.tours.map(t => `<option value="${t.id}" ${t.id === S.active ? 'selected' : ''}>${esc(t.name)} · ${esc(sportLabel(t))}</option>`).join('');
+  const lg = $('#logo');
+  if (S.logo) { lg.style.backgroundImage = 'url("' + S.logo + '")'; lg.textContent = ''; $('#favicon').href = S.logo; }
+  else { lg.style.backgroundImage = ''; lg.textContent = 'DSG'; }
+  renderStats();
+  document.querySelectorAll('#tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === S.tab));
+  const keep = {}; document.querySelectorAll('.bscroll[data-id]').forEach(el => keep[el.dataset.id] = el.scrollLeft);
+  $('#main').innerHTML = ({ tur: viewTours, kat: viewCats, kos: viewBrackets, ras: viewSchedule, rez: viewResults, pod: viewSettings }[S.tab] || viewCats)();
+  document.querySelectorAll('.bscroll[data-id]').forEach(el => { if (keep[el.dataset.id]) el.scrollLeft = keep[el.dataset.id]; });
+}
+const sportLabel = t => (SPORTS[t.sport] || SPORTS.custom).label;
+const rulesText = t => (t.rounds > 1 ? t.rounds + ' runde × ' : '1 runda × ') + t.roundMin + ' min';
+function tourMeta(t) {
+  return [sportLabel(t), rulesText(t), t.date && new Date(t.date + 'T12:00').toLocaleDateString('sr-RS'), t.place].filter(Boolean).join(' • ');
+}
+function renderStats() {
+  const people = T().cats.reduce((n, c) => n + parseList(c.text).length, 0);
+  const done = SCH.items.filter(f => matchOf(f) && matchOf(f).w).length;
+  $('#stats').innerHTML = [[T().cats.length, 'kategorija'], [people, 'takmičara'], [SCH.items.length ? done + '/' + SCH.items.length : 0, 'borbi']]
+    .map(([b, s]) => `<div class="stat"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
+}
+
+function catStatus(c) {
+  const list = parseList(c.text);
+  const clubs = new Set(list.filter(e => e.club).map(e => e.club.toLowerCase())).size;
+  const seeds = list.filter(e => e.seed).length;
+  const parts = [`${list.length} takmičar${list.length === 1 ? '' : 'a'}`];
+  if (clubs) parts.push(`${clubs} klub${clubs === 1 ? '' : 'a'}`);
+  if (seeds) parts.push(`${seeds} nosil${seeds === 1 ? 'ac' : 'aca'}`);
+  let tail = '';
+  if (!c.draw) tail = list.length ? ' · <span class="warn">žreb nije napravljen</span>' : '';
+  else if (c.draw.sig !== listSig(list)) tail = ' · <span class="warn">lista je promenjena posle žreba</span>';
+  else tail = ` · <span class="okc">žreb ${esc(c.drawnAt || '')}</span>`;
+  return esc(parts.join(' · ')) + tail;
+}
+function suggestHTML() {
+  const have = new Set(T().cats.map(c => c.name.toLowerCase()));
+  const w = ((SPORTS[T().sport] || SPORTS.custom).weights || []).filter(x => !have.has(x.toLowerCase()));
+  if (!w.length) return '';
+  return `<div class="chips noprint"><span class="hint">Predlog kategorija za ${esc(sportLabel(T()))}:</span>${w.map(x => `<button class="chip" data-act="addW" data-w="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>`;
+}
+function viewCats() {
+  const matOpts = c => ['<option value="auto">Borilište: automatski</option>'].concat(Array.from({ length: T().mats }, (_, i) => `<option value="${i}" ${String(c.mat) === String(i) ? 'selected' : ''}>Borilište ${matLetter(i)}</option>`)).join('');
+  const cards = T().cats.map((c, i) => `
+    <section class="card" data-cat="${c.id}">
+      <label class="f">Naziv kategorije<input type="text" data-in="name" value="${esc(c.name)}"></label>
+      <label class="f">Takmičari, jedan po redu<textarea data-in="text" spellcheck="false" placeholder="Petar Antić, DSG&#10;*Vuk Bogdanović, Sever">${esc(c.text)}</textarea></label>
+      <div class="hint">Klub posle zareza. Zvezdica na početku reda znači nosilac.</div>
+      <div class="${T().mats > 1 ? 'row2' : ''}">
+        <select data-in="bronzeMode" aria-label="Treće mesto"><option value="fight" ${c.bronzeMode !== 'double' ? 'selected' : ''}>Borba za 3. mesto</option><option value="double" ${c.bronzeMode === 'double' ? 'selected' : ''}>Dve bronze, bez borbe</option></select>
+        ${T().mats > 1 ? `<select data-in="mat" aria-label="Borilište">${matOpts(c)}</select>` : ''}
+      </div>
+      <div class="cstatus" data-status>${catStatus(c)}</div>
+      <div class="acts">
+        <button class="btn sm" data-act="draw">Napravi žreb</button>
+        ${i < T().cats.length - 1 ? '<button class="btn sm" data-act="merge">Spoji sa sledećom</button>' : ''}
+        <button class="btn sm del" data-act="remove">Ukloni</button>
+      </div>
+    </section>`).join('');
+  return `<div class="bar">
+      <input class="grow" type="text" id="newCat" placeholder="Naziv nove kategorije, npr. -60 kg juniori" aria-label="Naziv nove kategorije">
+      <button class="btn" data-act="add">Dodaj kategoriju</button>
+      <button class="btn main" data-act="drawAll">Napravi žreb za sve</button>
+    </div>
+    ${suggestHTML()}
+    ${T().cats.length ? `<div class="cats">${cards}</div>` : '<div class="empty">Još nema kategorija. Upiši naziv gore ili izaberi neku od predloženih.</div>'}
+    <p class="hint">Žreb meša takmičare slučajno, nosioce postavlja na standardna mesta, takmičare istog kluba stavlja što dalje jedne od drugih, a slobodne prolaze daje nosiocima, po jedan u borbi. Primer koristi izmišljena imena.</p>`;
+}
+
+function nameOf(d, id) { return d.fighters[id]; }
+function matchOf(f) {
+  const d = f.isAbs ? T().abs.draw : f.cat.draw;
+  if (!d) return null;
+  return f.r === 'b' ? d.bronze : d.rounds[f.r][f.k];
+}
+function sideHTML(cat, d, m, side, r, k, srcLabel) {
+  const id = m[side];
+  const attrs = `data-act="win" data-cat="${cat.id}" data-r="${r}" data-k="${k}" data-side="${side}"`;
+  if (id === BYE) return `<button class="side bye" disabled><span class="ck"></span><span class="nm">slobodan prolaz</span></button>`;
+  if (!id) return `<button class="side tbd" disabled><span class="ck"></span><span class="nm">${esc(srcLabel || '—')}</span></button>`;
+  const f = nameOf(d, id);
+  const other = m[side === 'a' ? 'b' : 'a'];
+  const cls = ['side', m.w === id ? 'win' : (m.w ? 'lose' : ''), f.seed ? 'seed' : ''].join(' ');
+  const can = real(other) && !(r === 'b' && d.bronze.auto);
+  return `<button class="${cls}" ${can ? attrs : 'disabled'} aria-pressed="${m.w === id}"><span class="ck">${m.w === id ? '✓' : ''}</span><span class="nm">${esc(f.name)}${f.club ? `<span class="cl">${esc(f.club)}</span>` : ''}</span></button>`;
+}
+function srcLabel(cat, r, k, side, loser) {
+  const idx = side === 'a' ? 2 * k : 2 * k + 1;
+  const f = SCH.byId[cat.id + ':' + r + ':' + idx];
+  return f ? (loser ? 'Poraženi u borbi ' : 'Pobednik borbe ') + f.no : '—';
+}
+function fightHTML(cat, d, m, r, k, stage) {
+  const sid = r === 'b' ? cat.id + ':b' : cat.id + ':' + r + ':' + k;
+  const f = SCH.byId[sid];
+  if (!f) return `<div class="fight free"><div class="fh"><span>bez borbe</span></div>${sideHTML(cat, d, m, 'a', r, k)}${sideHTML(cat, d, m, 'b', r, k)}</div>`;
+  const la = r === 'b' ? srcLabel(cat, d.rounds.length - 2, 0, 'a', true) : r > 0 ? srcLabel(cat, r - 1, k, 'a') : '';
+  const lb = r === 'b' ? srcLabel(cat, d.rounds.length - 2, 0, 'b', true) : r > 0 ? srcLabel(cat, r - 1, k, 'b') : '';
+  const meth = methodsOf(T());
+  const how = m.w && meth.length > 1 ? `<select class="how noprint" data-how data-cat="${cat.id}" data-r="${r}" data-k="${k}" aria-label="Način pobede"><option value="">Način pobede…</option>${meth.map(x => `<option ${m.how === x ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select>` : '';
+  const howTxt = m.w && m.how ? `<div class="howtxt">${esc(m.how)}</div>` : '';
+  return `<div class="fight"><div class="fh"><b>Borba ${f.no}</b>${T().mats > 1 ? `<span>Borilište ${matLetter(f.mat)}</span>` : ''}</div>${sideHTML(cat, d, m, 'a', r, k, la)}${sideHTML(cat, d, m, 'b', r, k, lb)}${how}${howTxt}</div>`;
+}
+function bracketHTML(cat, extra) {
+  const d = cat.draw, list = cat === T().abs ? absEntries() : parseList(cat.text);
+  const stale = cat !== T().abs && d && d.sig !== listSig(list);
+  const head = `<div class="bhead"><h2>${esc(cat.name)}</h2><span class="meta">${list.length} takmičara${d && d.rounds && d.rounds.length ? ' · kostur za ' + d.rounds[0].length * 2 : ''}${cat.drawnAt ? ' · žreb ' + esc(cat.drawnAt) : ''}</span></div>`;
+  if (!d) return `<section class="bracket">${head}${extra || ''}<p class="hint">Žreb još nije napravljen.</p></section>`;
+  const warn = stale ? `<div class="stale">Lista je promenjena posle žreba, kostur prikazuje staru listu.<button class="btn sm" data-act="draw" data-cat="${cat.id}">Napravi žreb ponovo</button></div>` : '';
+  if (d.single) { const f = d.fighters[d.single]; return `<section class="bracket">${head}${warn}<div class="champ"><span class="medal g">1</span><b>${esc(f.name)}</b> pobeđuje bez borbe, jedini je u kategoriji.</div></section>`; }
+  const R = d.rounds.length;
+  const cols = d.rounds.map((rd, r) => `<div class="round"><h4>${stageName(R - 1 - r, r)}</h4><div class="rcol">${rd.map((m, k) => fightHTML(cat, d, m, r, k)).join('')}</div></div>`).join('');
+  let bronze = '';
+  if (R >= 2) {
+    if (cat.bronzeMode === 'double') bronze = `<p class="hint">Dve bronze: oba poražena u polufinalu osvajaju treće mesto.</p>`;
+    else if (d.bronze.auto) bronze = `<p class="hint">Treće mesto bez borbe, jer je jedno polufinale bilo slobodan prolaz${d.bronze.w ? ': ' + esc(d.fighters[d.bronze.w].name) : ''}.</p>`;
+    else bronze = `<div class="round" style="margin-top:14px"><h4>Borba za 3. mesto</h4>${fightHTML(cat, d, d.bronze, 'b', 0)}</div>`;
+  }
+  const p = podium(d, cat.bronzeMode);
+  const champ = p.g ? `<div class="champ"><span class="medal g">1</span><b>${esc(d.fighters[p.g].name)}</b><span class="hint">${esc(d.fighters[p.g].club)}</span></div>` : '';
+  return `<section class="bracket">${head}${warn}${extra || ''}<div class="bscroll" data-id="${cat.id}"><div class="rounds">${cols}</div></div>${bronze}${champ}
+    <div class="acts noprint" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="reset" data-cat="${cat.id}">Poništi rezultate</button></div></section>`;
+}
+function viewBrackets() {
+  if (!T().cats.length) return '<div class="empty">Dodaj kategorije u kartici Kategorije.</div>';
+  const a = T().abs;
+  const absCtl = `<div class="noprint" style="display:grid;gap:10px;margin-bottom:12px">
+      <label class="hint" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-in-abs="bronze" ${a.bronzeMode !== 'double' ? 'checked' : ''}> Borba za 3. mesto (inače dve bronze)</label>
+      <details ${a.manual ? 'open' : ''}><summary class="hint">Ručni unos učesnika umesto pobednika kategorija</summary>
+        <textarea data-in-abs="text" style="min-height:110px;margin-top:8px" placeholder="Jedan po redu, klub posle zareza">${esc(a.manualText)}</textarea>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm" data-act="absManual">Primeni ručni unos</button>${a.manual ? '<button class="btn sm" data-act="absAuto">Vrati na pobednike kategorija</button>' : ''}</div>
+      </details></div>`;
+  const absBlock = !T().absOn ? '' : a.draw ? bracketHTML(a, absCtl) : `<section class="bracket"><div class="bhead"><h2>Apsolutna</h2></div>${absCtl}<p class="hint">Apsolutna se pravi sama kad bar dve kategorije dobiju pobednika.</p></section>`;
+  return `<div class="bar noprint"><span class="hint grow">${esc(sportLabel(T()))}, ${esc(rulesText(T()))}. Klikni na ime da označiš pobednika, pa izaberi način pobede. Klikni ponovo da poništiš.</span><button class="btn" data-act="print">Štampa</button></div>` + T().cats.map(c => bracketHTML(c)).join('') + absBlock;
+}
+
+function whoLine(f) {
+  const d = f.isAbs ? T().abs.draw : f.cat.draw, m = matchOf(f);
+  const nm = (id, side) => {
+    if (real(id)) { const x = d.fighters[id]; return esc(x.name) + (x.club ? ` <span class="what">(${esc(x.club)})</span>` : ''); }
+    if (f.r === 'b') return esc(srcLabel(f.cat, d.rounds.length - 2, 0, side, true));
+    return esc(srcLabel(f.cat, f.r - 1, f.k, side));
+  };
+  return `${nm(m.a, 'a')} <span class="what">protiv</span> ${nm(m.b, 'b')}`;
+}
+function viewSchedule() {
+  if (!SCH.items.length) return '<div class="empty">Nema borbi. Napravi žreb u kartici Kategorije.</div>';
+  const mats = Array.from({ length: SCH.M }, (_, i) => SCH.items.filter(f => f.mat === i));
+  const html = mats.map((list, i) => `<section class="card mat"><h2>${SCH.M > 1 ? 'Borilište ' + matLetter(i) : 'Redosled borbi'}</h2><div class="meta">${list.length} borbi${list.length ? ', od ' + list[0].no + ' do ' + list[list.length - 1].no : ''}</div>
+    <ol class="sched">${list.map(f => { const m = matchOf(f), d = f.isAbs ? T().abs.draw : f.cat.draw, R = d.rounds.length;
+      const stage = f.r === 'b' ? 'Borba za 3. mesto' : stageName(R - 1 - f.r, f.r);
+      return `<li class="${m.w ? 'done' : ''}"><span class="no">${f.no}</span><div><div class="what">${esc(f.cat.name)} · ${stage}${m.w ? ' · pobedio ' + esc(d.fighters[m.w].name) + (m.how ? ', ' + esc(m.how) : '') : ''}</div><div class="who">${whoLine(f)}</div></div></li>`; }).join('')}</ol></section>`).join('');
+  return `<div class="bar noprint"><label class="f" style="width:170px">Broj borilišta<input type="number" min="1" max="8" data-in-t="mats" value="${T().mats}"></label><span class="hint grow">${T().mats > 1 ? 'Kategorije se raspoređuju po borilištima tako da broj borbi bude ujednačen, a borilište za kategoriju možeš izabrati i ručno.' : 'Sve borbe idu na jedno borilište. Ako ih imate više, promeni broj.'} Redosled ide od prvih kola ka finalima${T().absOn ? ', a apsolutna je na kraju' : ''}. Pravila: ${esc(rulesText(T()))}.</span><button class="btn" data-act="print">Štampa</button></div><div class="mats">${html}</div>`;
+}
+
+function viewResults() {
+  const blocks = T().cats.concat(T().abs.draw ? [T().abs] : []).map(c => {
+    const d = c.draw, p = podium(d, c.bronzeMode);
+    if (!p) return `<section class="card"><h2>${esc(c.name)}</h2><p class="hint">Žreb nije napravljen.</p></section>`;
+    const row = (place, id) => { if (!id) return ''; const f = d.fighters[id]; return `<li><span class="medal ${place === 1 ? 'g' : ''}">${place}</span><span><b>${esc(f.name)}</b>${f.club ? ` <span class="cl">${esc(f.club)}</span>` : ''}</span></li>`; };
+    const items = row(1, p.g) + row(2, p.s) + p.b.map(id => row(3, id)).join('');
+    return `<section class="card"><h2>${esc(c.name)}</h2>${items ? `<ol class="pod">${items}</ol>` : '<p class="hint">Još nema završenih borbi za plasman.</p>'}</section>`;
+  }).join('');
+  return `<div class="bar noprint"><span class="hint grow">Izvoz sadrži sve borbe sa brojem, borilištem i pobednikom, i plasman po kategorijama.</span>
+    <button class="btn" data-act="csv">Preuzmi CSV</button><button class="btn" data-act="xls">Preuzmi Excel</button><button class="btn" data-act="copy">Kopiraj tabelu</button><button class="btn" data-act="print">Štampa</button></div><div class="res">${blocks}</div>`;
+}
+
+let NEW = { sport: 'grappling' };
+function viewTours() {
+  const list = S.tours.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.created - a.created).map(t => {
+    const fights = t.id === S.active ? SCH.items.length : null;
+    const people = t.cats.reduce((n, c) => n + parseList(c.text).length, 0);
+    return `<section class="card tour ${t.id === S.active ? 'on' : ''}"><h2>${esc(t.name)}</h2>
+      <div class="meta">${esc(tourMeta(t))}</div>
+      <div class="hint">${t.cats.length} kategorija · ${people} takmičara${fights !== null ? ' · ' + fights + ' borbi' : ''}${t.mats > 1 ? ' · ' + t.mats + ' borilišta' : ' · jedno borilište'}</div>
+      <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap">${t.id === S.active ? '<span class="hint" style="align-self:center">Otvoren</span>' : `<button class="btn sm" data-act="openT" data-t="${t.id}">Otvori</button>`}
+        <button class="btn sm" data-act="dupT" data-t="${t.id}">Kopija bez rezultata</button>
+        ${S.tours.length > 1 ? `<button class="btn sm del" data-act="delT" data-t="${t.id}">Obriši</button>` : ''}</div></section>`;
+  }).join('');
+  return `<section class="card" style="margin-bottom:18px"><h2>Novi turnir</h2>
+      <div class="sports">${Object.entries(SPORTS).map(([k, v]) => `<button class="sport" data-act="pickSport" data-s="${k}" aria-pressed="${NEW.sport === k}"><b>${esc(v.label)}</b><span>${esc((v.rounds > 1 ? v.rounds + ' runde × ' : '1 runda × ') + v.roundMin + ' min')}${v.weights.length ? ' · ' + v.weights.length + ' kategorija' : ''}</span></button>`).join('')}</div>
+      <div class="row2"><label class="f">Naziv<input type="text" id="newTName" placeholder="npr. ${esc(SPORTS[NEW.sport].label)} kup, mart"></label><label class="f">Datum<input type="date" id="newTDate"></label></div>
+      <div><button class="btn main" data-act="newT">Napravi turnir</button></div>
+      <p class="hint">Sport upisuje trajanje rundi, načine pobede, treće mesto i predlog kategorija. Sve to posle možeš da menjaš u Podešavanjima. Svaki turnir ima svoje kategorije, borilišta, brojeve borbi i rezultate.</p></section>
+    <div class="bar"><h2 class="grow" style="font-size:20px">Svi turniri (${S.tours.length})</h2>
+      <button class="btn" data-act="backup">Rezervna kopija</button><label class="btn" style="display:inline-flex;align-items:center">Učitaj kopiju<input type="file" accept=".json,application/json" id="importFile" hidden></label></div>
+    <div class="cats">${list}</div>
+    <p class="hint">Rezervna kopija sadrži sve turnire u jednom fajlu, pa tako možeš da ih preneseš na drugi računar.</p>`;
+}
+function viewSettings() {
+  const t = T();
+  return `<div class="cats">
+    <section class="card"><h2>Turnir</h2>
+      <label class="f">Naziv<input type="text" data-in-t="name" value="${esc(t.name)}"></label>
+      <div class="row2"><label class="f">Sport<select data-in-t="sport">${Object.entries(SPORTS).map(([k, v]) => `<option value="${k}" ${t.sport === k ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}</select></label>
+        <label class="f">Datum<input type="date" data-in-t="date" value="${esc(t.date)}"></label></div>
+      <label class="f">Mesto<input type="text" data-in-t="place" value="${esc(t.place)}" placeholder="npr. sala kluba"></label>
+      <label class="f">Broj borilišta<input type="number" min="1" max="8" data-in-t="mats" value="${t.mats}"></label>
+      <p class="hint">Jedno borilište je podrazumevano: sve borbe idu redom na isto mesto. Više borilišta uključi samo ako ih zaista imate.</p>
+    </section>
+    <section class="card"><h2>Pravila</h2>
+      <div class="row2"><label class="f">Broj rundi<input type="number" min="1" max="12" data-in-t="rounds" value="${t.rounds}"></label><label class="f">Trajanje runde (min)<input type="number" min="1" max="30" step="0.5" data-in-t="roundMin" value="${t.roundMin}"></label></div>
+      <label class="f">Načini pobede, odvojeni zarezom<input type="text" data-in-t="methods" value="${esc(t.methods)}"></label>
+      <label class="f">Treće mesto u novim kategorijama<select data-in-t="bronze"><option value="fight" ${t.bronze !== 'double' ? 'selected' : ''}>Borba za 3. mesto</option><option value="double" ${t.bronze === 'double' ? 'selected' : ''}>Dve bronze, bez borbe</option></select></label>
+      <label class="hint" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-in-t="absOn" ${t.absOn ? 'checked' : ''}> Apsolutna kategorija od pobednika kategorija</label>
+    </section>
+    <section class="card"><h2>Logo kluba</h2>
+      <p class="hint">Logo važi za sve turnire i prikazuje se u zaglavlju i na štampi.</p>
+      <input type="file" accept="image/*" id="logoFile">
+      ${S.logo ? '<div><button class="btn sm" data-act="logoOff">Ukloni logo</button></div>' : ''}
+    </section>
+    <section class="card"><h2>Podaci</h2>
+      <p class="hint">Sve se čuva samo u ovom pregledaču, na ovom uređaju. Za drugi računar napravi rezervnu kopiju u kartici Turniri.</p>
+      <div><button class="btn del" data-act="wipe">Obriši sve turnire i vrati primer</button></div>
+    </section></div>`;
+}
+function fileName(ext) { return 'zreb-' + (T().name || 'turnir').toLowerCase().replace(/[čć]/g, 'c').replace(/š/g, 's').replace(/ž/g, 'z').replace(/đ/g, 'dj').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.' + ext; }
+
+// ---- Izvoz ----
+function exportRows() {
+  const rows = [['Turnir', 'Borba', 'Borilište', 'Kategorija', 'Kolo', 'Borac 1', 'Klub 1', 'Borac 2', 'Klub 2', 'Pobednik', 'Način pobede']];
+  SCH.items.forEach(f => {
+    const d = f.isAbs ? T().abs.draw : f.cat.draw, m = matchOf(f), R = d.rounds.length;
+    const g = id => real(id) ? d.fighters[id] : { name: '', club: '' };
+    rows.push([T().name, f.no, matLetter(f.mat), f.cat.name, f.r === 'b' ? 'Borba za 3. mesto' : stageName(R - 1 - f.r, f.r), g(m.a).name, g(m.a).club, g(m.b).name, g(m.b).club, m.w ? d.fighters[m.w].name : '', m.w ? m.how || '' : '']);
+  });
+  const res = [['Kategorija', 'Mesto', 'Takmičar', 'Klub']];
+  T().cats.concat(T().abs.draw ? [T().abs] : []).forEach(c => { const p = podium(c.draw, c.bronzeMode); if (!p) return; const d = c.draw;
+    [[1, p.g], [2, p.s]].concat(p.b.map(b => [3, b])).forEach(([pl, id]) => { if (id) res.push([c.name, pl, d.fighters[id].name, d.fighters[id].club]); }); });
+  return { rows, res };
+}
+const toCSV = rows => rows.map(r => r.map(c => { const s = String(c ?? ''); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\r\n');
+function download(name, data, type) {
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); toast('Fajl je spreman: ' + name); }
+  catch (e) { toast('Preuzimanje ovde nije moguće. Koristi Kopiraj tabelu.'); }
+}
+
+// ---- Događaji ----
+function catById(id) { return id === 'ABS' ? T().abs : T().cats.find(c => c.id === id); }
+async function drawCat(c) {
+  if (hasResults(c.draw) && !(await ask(`Kategorija „${c.name}“ već ima upisane rezultate. Novi žreb ih briše. Nastavi?`, 'Napravi novi žreb'))) return false;
+  c.draw = buildDraw(parseList(c.text)); c.drawnAt = c.draw ? stamp() : null; return true;
+}
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-tab],[data-act]'); if (!t) return;
+  if (t.dataset.tab) { S.tab = t.dataset.tab; render(); try { window.scrollTo(0, 0); } catch (er) {} return; }
+  const card = t.closest('[data-cat]'); const c = catById(t.dataset.cat || (card && card.dataset.cat));
+  switch (t.dataset.act) {
+    case 'add': { const c2 = newCat(clean($('#newCat').value), '', T().bronze); T().cats.push(c2); render(); const el = document.querySelector(`[data-cat="${c2.id}"] textarea`); el && el.focus(); break; }
+    case 'draw': if (await drawCat(c)) { syncAbs(true); render(); toast('Žreb za „' + c.name + '“ je napravljen.'); } break;
+    case 'drawAll': {
+      const withRes = T().cats.filter(x => hasResults(x.draw)).length;
+      if (withRes && !(await ask(`${withRes} kategorija već ima rezultate. Novi žreb za sve ih briše. Nastavi?`, 'Napravi žreb za sve'))) break;
+      T().cats.forEach(x => { x.draw = buildDraw(parseList(x.text)); x.drawnAt = x.draw ? stamp() : null; });
+      syncAbs(true); S.tab = 'kos'; render(); toast('Žreb je napravljen za sve kategorije.'); break;
+    }
+    case 'merge': {
+      const i = T().cats.indexOf(c), nx = T().cats[i + 1]; if (!nx) break;
+      if (!(await ask(`Spojiti „${c.name}“ i „${nx.name}“ u jednu kategoriju? Žreb obe kategorije se briše.`, 'Spoji'))) break;
+      c.name = c.name + ' + ' + nx.name; c.text = [c.text.trim(), nx.text.trim()].filter(Boolean).join('\n'); c.draw = null; c.drawnAt = null;
+      T().cats.splice(i + 1, 1); syncAbs(true); render(); break;
+    }
+    case 'remove': if (await ask(`Ukloniti kategoriju „${c.name}“?`, 'Ukloni')) { T().cats = T().cats.filter(x => x !== c); syncAbs(true); render(); } break;
+    case 'win': {
+      const d = c.draw, r = t.dataset.r, k = +t.dataset.k, m = r === 'b' ? d.bronze : d.rounds[+r][k], id = m[t.dataset.side];
+      m.w = m.w === id ? null : id; propagate(d); render(); break;
+    }
+    case 'reset': if (await ask(`Poništiti sve rezultate u „${c.name}“? Kostur ostaje isti.`, 'Poništi')) { resetResults(c.draw); render(); } break;
+    case 'absManual': T().abs.manual = parseList(T().abs.manualText).length > 0; syncAbs(true); render(); toast(T().abs.manual ? 'Apsolutna koristi ručni unos.' : 'Ručni unos je prazan.'); break;
+    case 'absAuto': T().abs.manual = false; syncAbs(true); render(); break;
+    case 'print': try { window.print(); } catch (er) { toast('Štampa ovde nije dostupna.'); } break;
+    case 'csv': { const { rows, res } = exportRows(); download(fileName('csv'), '\ufeff' + toCSV(rows) + '\r\n\r\n' + toCSV(res), 'text/csv;charset=utf-8'); break; }
+    case 'xls': { const { rows, res } = exportRows(); const tb = rs => '<table border="1">' + rs.map((r, i) => '<tr>' + r.map(x => `<t${i ? 'd' : 'h'}>${esc(x)}</t${i ? 'd' : 'h'}>`).join('') + '</tr>').join('') + '</table>';
+      download(fileName('xls'), `<html><head><meta charset="UTF-8"></head><body><h3>Borbe</h3>${tb(rows)}<h3>Plasman</h3>${tb(res)}</body></html>`, 'application/vnd.ms-excel'); break; }
+    case 'copy': { const { rows, res } = exportRows(); const txt = rows.concat([[]], res).map(r => r.join('\t')).join('\n');
+      try { await navigator.clipboard.writeText(txt); toast('Tabela je kopirana. Nalepi je u Excel ili Google Sheets.'); } catch (er) { toast('Kopiranje nije uspelo u ovom pregledaču.'); } break; }
+    case 'logoOff': S.logo = ''; render(); break;
+    case 'addW': { T().cats.push(newCat(t.dataset.w, '', T().bronze)); render(); break; }
+    case 'pickSport': NEW.sport = t.dataset.s; render(); break;
+    case 'newT': { const nt = newTournament(NEW.sport, clean($('#newTName').value), $('#newTDate').value); S.tours.push(nt); S.active = nt.id; S.tab = 'kat'; render(); toast('Turnir „' + nt.name + '“ je napravljen.'); break; }
+    case 'openT': S.active = t.dataset.t; S.tab = 'kat'; render(); break;
+    case 'dupT': { const src = S.tours.find(x => x.id === t.dataset.t); const cp = JSON.parse(JSON.stringify(src)); cp.id = uid(); cp.name = src.name + ' (kopija)'; cp.created = Date.now();
+      cp.cats.forEach(c => { c.id = uid(); c.draw = null; c.drawnAt = null; }); cp.abs = newAbs(cp.bronze); S.tours.push(cp); render(); toast('Kopija je napravljena, sa istim takmičarima i bez žreba.'); break; }
+    case 'delT': { const x = S.tours.find(y => y.id === t.dataset.t); if (x && await ask(`Obrisati turnir „${x.name}“ sa svim kategorijama i rezultatima?`, 'Obriši turnir')) { S.tours = S.tours.filter(y => y !== x); if (S.active === x.id) S.active = S.tours[0].id; render(); } break; }
+    case 'backup': { const data = JSON.stringify(S); download('zreb-rezervna-kopija.json', data, 'application/json');
+      try { await navigator.clipboard.writeText(data); toast('Fajl se preuzima ako pregledač to dozvoljava, a kopija je i u međuspremniku.'); } catch (er) {} break; }
+    case 'wipe': if (await ask('Obrisati sve turnire, kategorije, žreb i rezultate i vratiti primer?', 'Obriši sve')) { sdel(KEY); S = fresh(); S.tab = 'kat'; render(); } break;
+  }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.in) {
+    const card = t.closest('[data-cat]'), c = catById(card.dataset.cat);
+    if (t.dataset.in === 'name') { c.name = clean(t.value) || 'Kategorija'; save(); }
+    else if (t.dataset.in === 'text') { c.text = t.value; save(); card.querySelector('[data-status]').innerHTML = catStatus(c); }
+    return; // bez ponovnog iscrtavanja dok se kuca, pa polje ne gubi fokus
+  }
+  if (t.dataset.inAbs === 'text') { T().abs.manualText = t.value; save(); return; }
+  if ((t.dataset.inT === 'name' || t.dataset.inT === 'place' || t.dataset.inT === 'methods') && t.type === 'text') { T()[t.dataset.inT] = t.value; save(); $('#evTitle').textContent = T().name || 'DSG • Žreb'; $('#evMeta').textContent = tourMeta(T()); }
+});
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.dataset.in === 'bronzeMode' || t.dataset.in === 'mat') { const c = catById(t.closest('[data-cat]').dataset.cat); c[t.dataset.in] = t.value; render(); return; }
+  if (t.dataset.in === 'name' || t.dataset.in === 'text') { renderStats(); return; }
+  if (t.dataset.inAbs === 'bronze') { T().abs.bronzeMode = t.checked ? 'fight' : 'double'; render(); return; }
+  if (t.dataset.inEv === 'mats' || t.dataset.inT) {
+    const k = t.dataset.inT || 'mats', tt = T();
+    if (k === 'mats') tt.mats = Math.max(1, Math.min(8, parseInt(t.value, 10) || 1));
+    else if (k === 'rounds') tt.rounds = Math.max(1, Math.min(12, parseInt(t.value, 10) || 1));
+    else if (k === 'roundMin') tt.roundMin = Math.max(0.5, Math.min(30, parseFloat(t.value) || 1));
+    else if (k === 'absOn') tt.absOn = t.checked;
+    else if (k === 'name') tt.name = clean(t.value) || 'Turnir';
+    else if (k === 'methods') tt.methods = methodsOf({ methods: t.value }).join(', ');
+    else tt[k] = t.value;
+    tt.cats.forEach(c => { if (c.mat !== 'auto' && +c.mat >= tt.mats) c.mat = 'auto'; });
+    if (k === 'absOn') syncAbs(true);
+    render(); return;
+  }
+  if (t.id === 'tourSel') { S.active = t.value; render(); return; }
+  if (t.dataset.how !== undefined) { const c = catById(t.dataset.cat), r = t.dataset.r, m = r === 'b' ? c.draw.bronze : c.draw.rounds[+r][+t.dataset.k]; m.how = t.value; render(); return; }
+  if (t.id === 'importFile' && t.files && t.files[0]) {
+    const fr = new FileReader(); fr.onload = async () => {
+      try { const o = JSON.parse(fr.result); if (!o || o.v !== 8 || !Array.isArray(o.tours) || !o.tours.length) throw 0;
+        if (!(await ask(`Učitati kopiju sa ${o.tours.length} turnira? Turniri iz kopije se dodaju postojećim.`, 'Učitaj'))) return;
+        const have = new Set(S.tours.map(x => x.id)); o.tours.forEach(x => { if (have.has(x.id)) x.id = uid(); S.tours.push(x); });
+        if (!S.logo && o.logo) S.logo = o.logo; render(); toast('Kopija je učitana.');
+      } catch (er) { toast('Ovaj fajl nije rezervna kopija žreba.'); }
+    }; fr.readAsText(t.files[0]); return;
+  }
+  if (t.id === 'logoFile' && t.files && t.files[0]) {
+    const fr = new FileReader(); fr.onload = () => { S.logo = fr.result; render(); toast('Logo je učitan.'); }; fr.readAsDataURL(t.files[0]);
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'newCat') { e.preventDefault(); document.querySelector('[data-act="add"]').click(); } });
+
+load();
+if (!sget(KEY)) T().cats.forEach(c => { if (!c.draw && parseList(c.text).length) { c.draw = buildDraw(parseList(c.text)); c.drawnAt = stamp(); } });
+render();
+}
 </script>
 </body>
 </html>
